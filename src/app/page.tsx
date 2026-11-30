@@ -282,6 +282,7 @@ export default function Home() {
                 <span className="font-semibold">キャンセルポリシー</span>
                 <span className="text-gray">　※下記のキャンセル料が合計金額にかかって参ります</span>
               </p>
+              <p>3日前　10%</p>
               <p>2日前　25%</p>
               <p>1日前　50%</p>
               <p>当日　100%</p>
