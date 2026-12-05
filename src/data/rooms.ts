@@ -9,6 +9,8 @@ export type Room = {
   /** 収容人数に幅がある部屋の上限。指定時は「最大{maxGuests}名〜{maxGuestsUpper}名」と表示する */
   maxGuestsUpper?: number;
   hoursLabel?: string;
+  /** 通常営業でない部屋の告知ラベル。トップのカードにバッジとして表示する */
+  statusBadge?: string;
   tables?: number;
   images: string[];
   address: {
@@ -140,6 +142,8 @@ export const rooms: Room[] = [
     name: "Shibubeya",
     nameJa: "シブヤベヤ",
     area: "渋谷",
+    // 2026年11月末で一旦営業終了。2027年のリニューアルオープンまでトップで告知する
+    statusBadge: "2027年 リニューアルオープン予定",
     images: [
       "/images/shibubeya-top.jpg",
       "/images/shibubeya-07.jpg",

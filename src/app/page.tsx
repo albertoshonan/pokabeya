@@ -227,6 +227,14 @@ export default function Home() {
                       写真準備中
                     </div>
                   )}
+                  {room.statusBadge && (
+                    <>
+                      <div className="absolute inset-0 bg-white/60" aria-hidden="true" />
+                      <span className="absolute inset-x-2 top-1/2 -translate-y-1/2 bg-black/85 text-white text-[0.62rem] leading-snug font-medium text-center px-2 py-1.5 rounded-md">
+                        {room.statusBadge}
+                      </span>
+                    </>
+                  )}
                 </div>
                 <div className="p-4">
                   <h4 className="text-sm font-semibold text-dark mb-0.5">{room.nameJa}</h4>
