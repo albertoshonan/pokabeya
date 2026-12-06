@@ -331,6 +331,51 @@ export const rooms: Room[] = [
     mapEmbedUrl:
       "https://maps.google.com/maps?q=%E6%9D%B1%E4%BA%AC%E9%83%BD%E8%B1%8A%E5%B3%B6%E5%8C%BA%E6%B1%A0%E8%A2%8B1-2-6&hl=ja&z=17&output=embed",
   },
+  {
+    slug: "bababeya",
+    name: "Bababeya",
+    nameJa: "ババベヤ",
+    area: "高田馬場",
+    images: ["/images/bababeya-top.jpg"],
+    tagline: "常時2卓のRFIDポーカールーム — JR高田馬場駅 徒歩4分",
+    description:
+      "ババベヤは、JR高田馬場駅から徒歩4分、西早稲田駅から徒歩5分の好立地にある、プライベートポーカースペースです。\n\n室内には常時2卓を設置しており、ご希望に応じて最大3卓まで設置可能！Pokabeya自慢のRFIDシステムも完備しているため、仲間同士でのポーカーはもちろん、プレイ内容の記録や振り返り、戦略の研究など、さまざまな用途でご利用いただけます。\n周りを気にせずポーカーに集中できるプライベート空間なので、仲間との練習やトーナメントに向けた実戦練習にも最適です！\n\nまた、高田馬場は有名大型ポーカートーナメントの開催地としても知られるエリア。大会前の練習場所としてはもちろん、トーナメント終了後に仲間と集まってプレイしたり、仲間の終了を待つ間の時間を楽しんだりと、幅広いシーンでご活用いただけます。\nトーナメントに向けた本格的な練習から、仲間との気軽なポーカーまで、使い方は自由自在！\nぜひババベヤで、仲間だけの特別なポーカー時間をお楽しみください！♠️",
+    maxGuests: 15,
+    maxGuestsUpper: 20,
+    tables: 2,
+    address: {
+      // TODO: 正式な住所に差し替える
+      zip: "",
+      lines: ["東京都新宿区高田馬場"],
+    },
+    access: "JR高田馬場駅 徒歩4分",
+    accessLines: [
+      "JR山手線・西武新宿線・東京メトロ東西線 高田馬場駅から徒歩4分",
+      "東京メトロ副都心線 西早稲田駅から徒歩5分",
+    ],
+    equipment: [
+      "RFID搭載ポーカーテーブル",
+      "常時2卓設置・最大3卓まで増設可能",
+      "オートシャフラー",
+      "オリジナルチップ・カード各種",
+      "大型スマートテレビ・Fire Stick",
+      "配信用ウェブカメラ",
+      "充電器完備",
+      "電子レンジ・ケトル",
+      "冷蔵庫・空気清浄機完備",
+      "飲食持ち込みOK",
+    ],
+    pricing: { weekday: 3680, weekend: 4375 },
+    packs: [
+      { hours: 6, weekday: 20976, weekend: 24937 },
+      { hours: 9, weekday: 29808, weekend: 35437 },
+      { hours: 12, weekday: 39744, weekend: 47250 },
+      { hours: 24, weekday: 75072, weekend: 82950 },
+    ],
+    // TODO: 正式な住所が確定したら番地まで含めた埋め込みURLに差し替える
+    mapEmbedUrl:
+      "https://maps.google.com/maps?q=%E9%AB%98%E7%94%B0%E9%A6%AC%E5%A0%B4%E9%A7%85&hl=ja&z=17&output=embed",
+  },
 ];
 
 export function getRoomBySlug(slug: string): Room | undefined {
