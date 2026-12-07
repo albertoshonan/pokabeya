@@ -354,9 +354,8 @@ export const rooms: Room[] = [
     maxGuestsUpper: 20,
     tables: 2,
     address: {
-      // TODO: 正式な住所に差し替える
-      zip: "",
-      lines: ["東京都新宿区高田馬場"],
+      zip: "〒169-0075",
+      lines: ["東京都新宿区高田馬場2-13-3", "5階"],
     },
     access: "JR高田馬場駅 徒歩4分",
     accessLines: [
@@ -382,9 +381,8 @@ export const rooms: Room[] = [
       { hours: 12, weekday: 39744, weekend: 47250 },
       { hours: 24, weekday: 75072, weekend: 82950 },
     ],
-    // TODO: 正式な住所が確定したら番地まで含めた埋め込みURLに差し替える
     mapEmbedUrl:
-      "https://maps.google.com/maps?q=%E9%AB%98%E7%94%B0%E9%A6%AC%E5%A0%B4%E9%A7%85&hl=ja&z=17&output=embed",
+      "https://maps.google.com/maps?q=%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%96%B0%E5%AE%BF%E5%8C%BA%E9%AB%98%E7%94%B0%E9%A6%AC%E5%A0%B42-13-3&hl=ja&z=17&output=embed",
   },
 ];
 
