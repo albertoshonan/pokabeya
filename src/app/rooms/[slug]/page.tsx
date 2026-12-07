@@ -73,7 +73,9 @@ export default async function RoomPage({ params }: { params: Promise<{ slug: str
                 ? `最大${room.maxGuests}名〜${room.maxGuestsUpper}名`
                 : `最大${room.maxGuests}名`,
             },
-            ...(room.tables ? [{ icon: tableIcon, text: `${room.tables}テーブル常備` }] : []),
+            ...(room.tables
+              ? [{ icon: tableIcon, text: room.tablesLabel ?? `${room.tables}テーブル常備` }]
+              : []),
             { icon: videoIcon, text: "配信OK" },
           ].map((item) => (
             <div key={item.text} className="flex items-center gap-2 text-sm text-gray">
