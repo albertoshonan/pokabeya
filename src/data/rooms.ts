@@ -11,6 +11,10 @@ export type Room = {
   hoursLabel?: string;
   /** 通常営業でない部屋の告知ラベル。トップのカードにバッジとして表示する */
   statusBadge?: string;
+  /** 一覧カードで images[0] の代わりに使う写真 */
+  cardImage?: string;
+  /** true のとき一覧カードからページへ遷移させない。部屋ページ自体は残す */
+  cardLinkDisabled?: boolean;
   tables?: number;
   /** 「{tables}テーブル常備」の代わりに表示するラベル。増設可能な部屋などで使う */
   tablesLabel?: string;
@@ -143,6 +147,8 @@ export const rooms: Room[] = [
     slug: "shibubeya",
     name: "Shibubeya",
     nameJa: "シブヤベヤ",
+    // 一旦営業終了のため一覧からは遷移させない。部屋ページ自体は情報として残す
+    cardLinkDisabled: true,
     area: "渋谷",
     // 2026年11月末で一旦営業終了。2027年のリニューアルオープンまでトップで告知する
     statusBadge: "2027年 リニューアルオープン予定",
@@ -356,6 +362,8 @@ export const rooms: Room[] = [
     maxGuestsUpper: 30,
     tables: 2,
     tablesLabel: "2テーブル常備・3テーブル可",
+    // 一覧カードでは2卓と部屋の広さが伝わる引きの写真を使う
+    cardImage: "/images/bababeya-02.jpg",
     address: {
       zip: "〒169-0075",
       lines: ["東京都新宿区高田馬場2丁目13-3橘ビル5F", "エレベーターなし ※緩やかな階段です"],

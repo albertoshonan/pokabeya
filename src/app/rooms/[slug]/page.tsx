@@ -334,33 +334,51 @@ export default async function RoomPage({ params }: { params: Promise<{ slug: str
       <div className="max-w-[1200px] mx-auto px-4 sm:px-10 py-16 border-t border-light">
         <h3 className="text-lg font-semibold text-black mb-6">他のスペース</h3>
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
-          {others.map((other) => (
-            <Link
-              key={other.slug}
-              href={`/rooms/${other.slug}`}
-              className="group bg-off rounded-2xl overflow-hidden hover:-translate-y-0.5 hover:shadow-lg transition-all"
-            >
-              <div className="relative h-28 overflow-hidden">
-                {other.images[0] ? (
-                  <Image
-                    src={other.images[0]}
-                    alt={other.nameJa}
-                    fill
-                    sizes="(max-width: 640px) 50vw, 25vw"
-                    className="object-cover group-hover:scale-105 transition-transform duration-300"
-                  />
-                ) : (
-                  <div className="w-full h-full bg-light/60 flex items-center justify-center text-[0.6rem] text-mid">
-                    写真準備中
-                  </div>
-                )}
-              </div>
-              <div className="p-4 text-center">
-                <h4 className="text-sm font-semibold mb-0.5">{other.nameJa}</h4>
-                <p className="text-xs text-mid">{other.area}</p>
-              </div>
-            </Link>
-          ))}
+          {others.map((other) => {
+            const cardImage = other.cardImage ?? other.images[0];
+            const content = (
+              <>
+                <div className="relative h-28 overflow-hidden">
+                  {cardImage ? (
+                    <Image
+                      src={cardImage}
+                      alt={other.nameJa}
+                      fill
+                      sizes="(max-width: 640px) 50vw, 25vw"
+                      className="object-cover group-hover:scale-105 transition-transform duration-300"
+                    />
+                  ) : (
+                    <div className="w-full h-full bg-light/60 flex items-center justify-center text-[0.6rem] text-mid">
+                      写真準備中
+                    </div>
+                  )}
+                </div>
+                <div className="p-4 text-center">
+                  <h4 className="text-sm font-semibold mb-0.5">{other.nameJa}</h4>
+                  <p className="text-xs text-mid">{other.area}</p>
+                </div>
+              </>
+            );
+
+            // 遷移を無効にした部屋はリンクにせず、ホバー演出も出さない
+            if (other.cardLinkDisabled) {
+              return (
+                <div key={other.slug} className="bg-off rounded-2xl overflow-hidden">
+                  {content}
+                </div>
+              );
+            }
+
+            return (
+              <Link
+                key={other.slug}
+                href={`/rooms/${other.slug}`}
+                className="group bg-off rounded-2xl overflow-hidden hover:-translate-y-0.5 hover:shadow-lg transition-all"
+              >
+                {content}
+              </Link>
+            );
+          })}
         </div>
       </div>
       </ScrollReveal>
