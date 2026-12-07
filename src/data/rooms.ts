@@ -355,7 +355,7 @@ export const rooms: Room[] = [
     tables: 2,
     address: {
       zip: "〒169-0075",
-      lines: ["東京都新宿区高田馬場2-13-3", "5階"],
+      lines: ["東京都新宿区高田馬場2-13-3", "橘ビル 5階（エレベーターなし）"],
     },
     access: "JR高田馬場駅 徒歩4分",
     accessLines: [
