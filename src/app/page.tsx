@@ -207,41 +207,59 @@ export default function Home() {
             <p className="text-sm text-mid mt-1">スペース紹介</p>
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-            {rooms.map((room) => (
-              <Link
-                key={room.slug}
-                href={`/rooms/${room.slug}`}
-                className="group bg-off rounded-2xl overflow-hidden text-center hover:-translate-y-0.5 hover:shadow-lg transition-all"
-              >
-                <div className="relative h-32 overflow-hidden">
-                  {room.images[0] ? (
-                    <Image
-                      src={room.images[0]}
-                      alt={room.nameJa}
-                      fill
-                      sizes="(max-width: 640px) 50vw, 20vw"
-                      className="object-cover group-hover:scale-105 transition-transform duration-300"
-                    />
-                  ) : (
-                    <div className="w-full h-full bg-light/60 flex items-center justify-center text-[0.65rem] text-mid">
-                      写真準備中
-                    </div>
-                  )}
-                  {room.statusBadge && (
-                    <>
-                      <div className="absolute inset-0 bg-white/60" aria-hidden="true" />
-                      <span className="absolute inset-x-2 top-1/2 -translate-y-1/2 bg-black/85 text-white text-[0.62rem] leading-snug font-medium text-center px-2 py-1.5 rounded-md">
-                        {room.statusBadge}
-                      </span>
-                    </>
-                  )}
-                </div>
-                <div className="p-4">
-                  <h4 className="text-sm font-semibold text-dark mb-0.5">{room.nameJa}</h4>
-                  <p className="text-xs text-mid">{room.area}</p>
-                </div>
-              </Link>
-            ))}
+            {rooms.map((room) => {
+              const cardImage = room.cardImage ?? room.images[0];
+              const content = (
+                <>
+                  <div className="relative h-32 overflow-hidden">
+                    {cardImage ? (
+                      <Image
+                        src={cardImage}
+                        alt={room.nameJa}
+                        fill
+                        sizes="(max-width: 640px) 50vw, 20vw"
+                        className="object-cover group-hover:scale-105 transition-transform duration-300"
+                      />
+                    ) : (
+                      <div className="w-full h-full bg-light/60 flex items-center justify-center text-[0.65rem] text-mid">
+                        写真準備中
+                      </div>
+                    )}
+                    {room.statusBadge && (
+                      <>
+                        <div className="absolute inset-0 bg-white/60" aria-hidden="true" />
+                        <span className="absolute inset-x-2 top-1/2 -translate-y-1/2 bg-black/85 text-white text-[0.62rem] leading-snug font-medium text-center px-2 py-1.5 rounded-md">
+                          {room.statusBadge}
+                        </span>
+                      </>
+                    )}
+                  </div>
+                  <div className="p-4">
+                    <h4 className="text-sm font-semibold text-dark mb-0.5">{room.nameJa}</h4>
+                    <p className="text-xs text-mid">{room.area}</p>
+                  </div>
+                </>
+              );
+
+              // 遷移を無効にした部屋はリンクにせず、ホバー演出も出さない
+              if (room.cardLinkDisabled) {
+                return (
+                  <div key={room.slug} className="bg-off rounded-2xl overflow-hidden text-center">
+                    {content}
+                  </div>
+                );
+              }
+
+              return (
+                <Link
+                  key={room.slug}
+                  href={`/rooms/${room.slug}`}
+                  className="group bg-off rounded-2xl overflow-hidden text-center hover:-translate-y-0.5 hover:shadow-lg transition-all"
+                >
+                  {content}
+                </Link>
+              );
+            })}
           </div>
         </section>
       </ScrollReveal>
